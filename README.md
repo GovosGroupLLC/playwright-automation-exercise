@@ -1,5 +1,9 @@
 # Playwright tests for Automation Exercise
 
+[![Playwright tests](https://github.com/GovosGroupLLC/playwright-automation-exercise/actions/workflows/playwright.yml/badge.svg)](https://github.com/GovosGroupLLC/playwright-automation-exercise/actions/workflows/playwright.yml)
+
+A sample project by GOVOS GROUP.
+
 UI and API tests for [automationexercise.com](https://automationexercise.com), a practice online shop. Written in TypeScript with Playwright.
 
 ## Run it
@@ -36,6 +40,16 @@ npm test
 - **No sleeps.** Product cards slide an overlay over the "Add to cart" button on hover. The page object hovers, then lets Playwright wait for the button to stop moving.
 - **Ads are blocked.** They can cover buttons and cause random failures.
 - **Retries only in CI.** A flaky test should fail locally so it gets fixed.
+
+## A flaky test, found and fixed
+
+The "remove from cart" test failed once when every test was run three times.
+
+- **Symptom:** the test clicked delete, but the product stayed in the cart.
+- **Evidence:** the Playwright trace showed the click, but no delete request was sent.
+- **Cause:** the cart page shows the button before the script that makes it work has run.
+- **Fix:** wait for the cart page to finish loading before using it. No sleep was added.
+- **Check:** the three cart tests then passed eight times each, 24 out of 24.
 
 ## Layout
 
